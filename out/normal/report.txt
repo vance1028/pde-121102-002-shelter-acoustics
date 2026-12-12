@@ -1,0 +1,11 @@
+scenario=normal grid=192x128 dt=0.005 steps=400 window=[0,2.0] c=0.8
+impedance walls L=0.12 R=0.18 top=0.08 bottom=0.08; curtain x=[0.45,0.48] y=[0.25,0.9]
+
+### run eta=0.6 (normal_eta0.6)
+  mic mic window=[0.18,0.45] peak=0.241431 band=[0.01,0.4] -> compatible
+  zone0 coverage=9/9 arrival=[0.235,0.58] peak|p|=[0.123883,0.19645] echo_gap=[none]
+
+compatible configurations after mics + protected zone: 1
+  eta=0.6
+
+peak_rss_mib=8.4375

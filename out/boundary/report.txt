@@ -1,0 +1,59 @@
+scenario=boundary grid=192x128 dt=0.005 steps=400 window=[0,2.0] c=0.8
+impedance walls L=0.12 R=0.18 top=0.08 bottom=0.08; curtain x=[0.45,0.48] y=[0.25,0.9]
+
+### run eta=0.4 (boundary_eta0.4)
+  mic mic window=[0.18,0.45] peak=0.241431 band=[0.01,0.4] -> compatible
+  mic mic_clipped window=[0.4,0.8] peak=0.110439 band=[0.05,1] (clipped lower bound) -> compatible
+  zone0 coverage=5/9 arrival=[1.175,1.445] peak|p|=[0.128995,0.189257] echo_gap=[0.29,0.29]
+  zone1 coverage=9/9 arrival=[0.235,0.58] peak|p|=[0.123883,0.19645] echo_gap=[none]
+
+### run eta=0.7 (boundary_eta0.7)
+  mic mic window=[0.18,0.45] peak=0.241431 band=[0.01,0.4] -> compatible
+  mic mic_clipped window=[0.4,0.8] peak=0.109823 band=[0.05,1] (clipped lower bound) -> compatible
+  zone0 coverage=5/9 arrival=[1.175,1.445] peak|p|=[0.128168,0.188409] echo_gap=[0.29,0.29]
+  zone1 coverage=9/9 arrival=[0.235,0.58] peak|p|=[0.123883,0.19645] echo_gap=[none]
+
+### run eta=1 (boundary_eta1)
+  mic mic window=[0.18,0.45] peak=0.241431 band=[0.01,0.4] -> compatible
+  mic mic_clipped window=[0.4,0.8] peak=0.109212 band=[0.05,1] (clipped lower bound) -> compatible
+  zone0 coverage=5/9 arrival=[1.175,1.445] peak|p|=[0.12735,0.187572] echo_gap=[0.29,0.29]
+  zone1 coverage=9/9 arrival=[0.235,0.58] peak|p|=[0.123883,0.19645] echo_gap=[none]
+
+### run eta=1.4 (boundary_eta1.4)
+  mic mic window=[0.18,0.45] peak=0.241431 band=[0.01,0.4] -> compatible
+  mic mic_clipped window=[0.4,0.8] peak=0.108407 band=[0.05,1] (clipped lower bound) -> compatible
+  zone0 coverage=5/9 arrival=[1.175,1.445] peak|p|=[0.126273,0.186478] echo_gap=[0.29,0.29]
+  zone1 coverage=9/9 arrival=[0.235,0.58] peak|p|=[0.123883,0.19645] echo_gap=[none]
+
+compatible configurations after mics + protected zone: 4
+  eta=0.4
+  eta=0.7
+  eta=1
+  eta=1.4
+
+trial point (0.6,0.2) window=[0.4,0.8] threshold=0.15
+  eta=0.4 predicted peak A=0.100701 B=0.100913
+  eta=0.7 predicted peak A=0.100268 B=0.100637
+  eta=1 predicted peak A=0.0998398 B=0.100363
+  eta=1.4 predicted peak A=0.0992755 B=0.100002
+predicted spread across compatible configs: A=[0.0992755,0.100701] B=[0.100002,0.100913]
+trial confirmability threshold=0.15 NOT reached by any config (the point stays below audibility; the audition can only bound the peak, not confirm coverage)
+energy discriminator at t=2.0:
+  eta=0.4 total=0.499541 dissipated=0.00756108
+  eta=0.7 total=0.494037 dissipated=0.013015
+  eta=1 total=0.488711 dissipated=0.0182917
+  eta=1.4 total=0.481874 dissipated=0.0250639
+selected one-shot action: A (A is the only physically re-measured row; chosen whenever its predicted spread can separate the compatible configs)
+after action-A re-measurement band [0.02,0.28], surviving configs: 4
+  eta=0.4
+  eta=0.7
+  eta=1
+  eta=1.4
+zone0 confirmable before trial: 5-5/9; after trial: 5-5/9
+zone1 confirmable before trial: 9-9/9; after trial: 9-9/9
+
+residual ambiguity requires MANUAL REVIEW:
+  zone0 review peak|p| interval [0.126273,0.189257] and arrival interval [1.175,1.445]
+  zone1 review peak|p| interval [0.123883,0.19645] and arrival interval [0.235,0.58]
+
+peak_rss_mib=17.0312
